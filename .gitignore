@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-renderer/
+*.log
+.DS_Store
+Thumbs.db
+src/native/*.exe
+!src/native/.gitkeep
+tmp/

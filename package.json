@@ -1,0 +1,85 @@
+{
+  "name": "meriapp",
+  "productName": "MeriApp",
+  "version": "1.0.0",
+  "description": "Free, offline Windows click-to-guide & interactive HTML demo builder — auto-capture clicks with Windows UI Automation, redact sensitive info, and export to interactive HTML demos, PDF, Word, and Markdown.",
+  "main": "src/main/main.js",
+  "scripts": {
+    "build:native": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-native.ps1",
+    "build:icons": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/generate-icons.ps1",
+    "build:renderer": "vite build",
+    "build": "npm run build:native && npm run build:renderer",
+    "dev:renderer": "vite",
+    "start": "npm run build && electron .",
+    "test": "node --test tests",
+    "dist": "npm run build:icons && npm run build && electron-builder --win --publish never"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/basliel26/MeriApp.git"
+  },
+  "author": "Basliel Getu",
+  "license": "MIT",
+  "dependencies": {
+    "docx": "^9.16.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "41.7.1",
+    "electron-builder": "^25.1.8",
+    "lucide-react": "^0.475.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "vite": "^5.4.14"
+  },
+  "build": {
+    "appId": "com.meriapp.desktop",
+    "productName": "MeriApp",
+    "copyright": "Copyright © 2026 Basliel Getu",
+    "publish": null,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/main/**/*",
+      "dist-renderer/**/*",
+      "assets/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "src/native/MeriCapture.exe",
+        "to": "native/MeriCapture.exe"
+      }
+    ],
+    "afterPack": "scripts/after-pack.js",
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/meriapp.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "MeriApp",
+      "artifactName": "MeriApp-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "MeriApp-Portable-${version}.${ext}"
+    }
+  }
+}
